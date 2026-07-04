@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Product Search Copilot
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-box">
+                ◈
+            </div>
+
+            <div>
+                <h2>Product Search Copilot</h2>
+                <span>AI Shopping Assistant</span>
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+
+            <button onclick="showSection('home')">
+                Home
+            </button>
+
+            <button onclick="showSection('products')">
+                Products
+            </button>
+
+            <button onclick="showSection('orders')">
+                Orders
+            </button>
+
+            <button onclick="showSection('support')">
+                Support
+            </button>
+
+            <button onclick="showSection('analytics')">
+                Analytics
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HOME -->
+
+    <section id="home" class="page-section active">
+
+        <div class="hero">
+
+            <h1>
+                Discover Smarter With AI ✨
+            </h1>
+
+            <p>
+                Search premium products,
+                explore modern gadgets,
+                place orders instantly,
+                and enjoy a futuristic AI shopping experience.
+            </p>
+
+            <div class="search-box">
+
+                <input type="text" id="searchInput" placeholder="Search mobiles, laptops, drones...">
+
+                <button onclick="searchProducts()">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="results" class="product-grid"></div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section id="products" class="page-section">
+
+        <h2 class="section-title">
+            Explore Premium Products
+        </h2>
+
+        <div id="allProducts" class="product-grid"></div>
+
+    </section>
+
+    <!-- ORDERS -->
+
+    <section id="orders" class="page-section">
+
+        <h2 class="section-title">
+            Your Orders
+        </h2>
+
+        <div id="totalOrders" class="info-box">
+
+            Orders Placed: 0
+
+        </div>
+
+        <div id="ordersContainer" class="product-grid"></div>
+
+    </section>
+
+    <!-- SUPPORT -->
+
+    <section id="support" class="page-section">
+
+        <h2 class="section-title">
+            Support & Complaints
+        </h2>
+
+        <div class="support-box">
+
+            <input type="text" id="complaintName" placeholder="Your Name">
+
+            <input type="email" id="complaintEmail" placeholder="Your Email">
+
+            <textarea id="complaintMessage" placeholder="Describe your issue"></textarea>
+
+            <button id="complaintBtn">
+                Submit Complaint
+            </button>
+
+            <div id="complaintSuccess" class="success-message"></div>
+
+        </div>
+
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics" class="page-section">
+
+        <h2 class="section-title">
+            Analytics
+        </h2>
+
+        <div class="info-box">
+            Total Products Available: 20
+        </div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SECTION NAVIGATION
+
+        function showSection(sectionId) {
+
+            const sections =
+                document.querySelectorAll(".page-section");
+
+            sections.forEach(section => {
+                section.classList.remove("active");
+            });
+
+            document
+                .getElementById(sectionId)
+                .classList.add("active");
+        }
+
+        // LOAD PRODUCTS
+
+        async function loadProducts() {
+
+            const response =
+                await fetch("/products");
+
+            const products =
+                await response.json();
+
+            const container =
+                document.getElementById("allProducts");
+
+            container.innerHTML = "";
+
+            products.forEach(product => {
+
+                container.innerHTML += `
+
+                <div class="product-card">
+
+                    <img src="${product.image}">
+
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <p class="price">
+                        ${product.price}
+                    </p>
+
+                    <button class="order-btn"
+                        onclick='placeOrder(${JSON.stringify(product)})'>
+
+                        Order Now
+
+                    </button>
+
+                </div>
+
+                `;
+            });
+        }
+
+        // SEARCH PRODUCTS
+
+        async function searchProducts() {
+
+            const query =
+                document
+                    .getElementById("searchInput")
+                    .value;
+
+            const response =
+                await fetch(`/search?q=${query}`);
+
+            const products =
+                await response.json();
+
+            const container =
+                document.getElementById("results");
+
+            container.innerHTML = "";
+
+            if (products.length === 0) {
+
+                container.innerHTML =
+                    "<h2>No products found</h2>";
+
+                return;
+            }
+
+            products.forEach(product => {
+
+                container.innerHTML += `
+
+                <div class="product-card">
+
+                    <img src="${product.image}">
+
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <p class="price">
+                        ${product.price}
+                    </p>
+
+                    <button class="order-btn"
+                        onclick='placeOrder(${JSON.stringify(product)})'>
+
+                        Order Now
+
+                    </button>
+
+                </div>
+
+                `;
+            });
+        }
+
+        // PLACE ORDER
+
+        function placeOrder(product) {
+
+            let orders =
+                JSON.parse(
+                    localStorage.getItem("orders")
+                ) || [];
+
+            orders.push(product);
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(orders)
+            );
+
+            loadOrders();
+
+            alert(
+                product.name +
+                " ordered successfully!"
+            );
+        }
+
+        // LOAD ORDERS
+
+        function loadOrders() {
+
+            let orders =
+                JSON.parse(
+                    localStorage.getItem("orders")
+                ) || [];
+
+            const container =
+                document.getElementById("ordersContainer");
+
+            const totalOrders =
+                document.getElementById("totalOrders");
+
+            totalOrders.innerHTML =
+                `Orders Placed: ${orders.length}`;
+
+            container.innerHTML = "";
+
+            if (orders.length === 0) {
+
+                container.innerHTML =
+                    `<div class="info-box">
+                        No orders placed yet.
+                    </div>`;
+
+                return;
+            }
+
+            orders.forEach((product, index) => {
+
+                container.innerHTML += `
+
+                <div class="product-card">
+
+                    <img src="${product.image}">
+
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <p class="price">
+                        ${product.price}
+                    </p>
+
+                    <button class="remove-btn"
+                        onclick="removeOrder(${index})">
+
+                        Remove Order
+
+                    </button>
+
+                </div>
+
+                `;
+            });
+        }
+
+        // REMOVE ORDER
+
+        function removeOrder(index) {
+
+            let orders =
+                JSON.parse(
+                    localStorage.getItem("orders")
+                ) || [];
+
+            orders.splice(index, 1);
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(orders)
+            );
+
+            loadOrders();
+
+            alert(
+                "Order removed successfully!"
+            );
+        }
+
+        // COMPLAINT SUBMIT
+
+        document
+            .getElementById("complaintBtn")
+            .addEventListener("click",
+                async () => {
+
+                    const name =
+                        document.getElementById(
+                            "complaintName"
+                        ).value;
+
+                    const email =
+                        document.getElementById(
+                            "complaintEmail"
+                        ).value;
+
+                    const message =
+                        document.getElementById(
+                            "complaintMessage"
+                        ).value;
+
+                    if (!name ||
+                        !email ||
+                        !message) {
+
+                        alert(
+                            "Please fill all fields"
+                        );
+
+                        return;
+                    }
+
+                    const response =
+                        await fetch(
+                            "/submit-complaint",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    name,
+                                    email,
+                                    message
+                                })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    document
+                        .getElementById(
+                            "complaintSuccess"
+                        )
+                        .innerText =
+                        data.message;
+
+                    document
+                        .getElementById(
+                            "complaintName"
+                        ).value = "";
+
+                    document
+                        .getElementById(
+                            "complaintEmail"
+                        ).value = "";
+
+                    document
+                        .getElementById(
+                            "complaintMessage"
+                        ).value = "";
+                });
+
+        // INITIAL LOAD
+
+        loadProducts();
+
+        loadOrders();
+
+    </script>
+
+</body>
+
+</html>

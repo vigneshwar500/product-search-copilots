@@ -1,0 +1,157 @@
+from langchain_community.vectorstores import FAISS
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_text_splitters import CharacterTextSplitter
+import pandas as pd
+import re
+
+# Load CSV data
+df = pd.read_csv("products.csv")
+
+products = (
+    df["name"] + " - " +
+    df["description"] + " - " +
+    df["price"].astype(str)
+).tolist()
+
+# Split documents
+splitter = CharacterTextSplitter(chunk_size=100, chunk_overlap=10)
+docs = splitter.create_documents(products)
+
+# Embeddings
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)
+
+# Vector DB
+db = FAISS.from_documents(docs, embeddings)
+
+
+# 🔍 Search function
+def search_product(query):
+    query = query.lower()
+
+    # ✅ FAQ SUPPORT
+    if "return policy" in query:
+        return ["You can return products within 7 days."]
+    if "delivery time" in query:
+        return ["Delivery usually takes 3-5 days."]
+    if "refund" in query:
+        return ["Refund will be processed within 5 working days."]
+
+    # Semantic search
+    results = db.similarity_search(query, k=5)
+
+    # ✅ PRICE FILTER (cheap / low)
+    if "cheap" in query or "low" in query:
+        results = sorted(results, key=lambda x: int(x.page_content.split("-")[-1]))
+
+    # ✅ PRICE RANGE FILTER (e.g. under 20000)
+    price_limit = re.search(r'\d+', query)
+    if price_limit:
+        limit = int(price_limit.group())
+        results = [
+            r for r in results
+            if int(r.page_content.split("-")[-1]) <= limit
+        ]
+
+    # ✅ CATEGORY FILTER
+    if "phone" in query:
+        results = [r for r in results if "phone" in r.page_content.lower()]
+    if "shoes" in query:
+        results = [r for r in results if "shoes" in r.page_content.lower()]
+    if "tv" in query:
+        results = [r for r in results if "tv" in r.page_content.lower()]
+
+    # Return top 3 results
+    return [r.page_content for r in results[:3]] if results else ["No matching product found."] this my rag engine you itself update the code lines
+this my app.py code update this also
+yeah i updated now tell me my project is 100% completed Project Allocation - PRJ-122 - Product Search Copilot
+External
+Inbox
+
+ranjithkumark01072@gmail.com
+Fri, May 1, 4:26 PM (5 days ago)
+to me
+
+Dear Vigneshwar.R PDKV,
+
+Your individual project has been allocated. Please check your project title, project code, description, required features, recommended tech stack, and resource links carefully.
+
+This is an individual project. Even if the same or a similar title is assigned to another student, each student must build, submit, and explain their own implementation.
+
+Evaluation Pattern - 100 Marks
+Component	Marks
+Implementation	30
+Testing and Validation	15
+Interview / Viva	30
+2-3 Minutes Explanation Video	10
+Deployment / Live Link or Working Demo Proof	5
+Regular GitHub Commits	10
+Total	100
+You must first complete a basic working version of the project. After that, you can improve the UI, add extra features, perform testing, complete deployment, and prepare documentation.
+
+Final Submission Requirements
+GitHub repository link
+Live deployment link or working demo proof
+2-3 minutes explanation video
+Screenshots of output
+README file
+Test cases / validation proof
+Setup instructions
+Project report or PPT, if instructed
+Important Instructions
+Do not copy the full project from GitHub, YouTube, or any website.
+You may use online resources only for learning and reference.
+You must be able to explain your own code during interview/viva.
+Regular GitHub commits are compulsory.
+A UI-only project will not be accepted. The project must have working functionality.
+Use sample, dummy, or public data wherever required.
+Do not expose API keys, passwords, or private credentials in your code.
+1. Student Assignment Details
+S.No	276
+Department	Cyber
+Reg No	411623149048
+Student Name	Vigneshwar.R PDKV
+Email	vigneshwar.r.cyber27@princedrkvasudevan.com
+Project Code	PRJ-122
+Project Name	Product Search Copilot
+Category	E-commerce Support Systems
+Domain	E-commerce
+Focus	GenAI
+Recommended Stack	FastAPI + LangChain + Streamlit + FAISS/Chroma
+Description	Helps users find products from text needs, filters, and FAQs.
+Required Features	Search/order lookup; FAQ support; ticket or return creation; status updates; admin analytics
+3-Week Scope Tip	Start with one document/source set and basic chat/Q&A before adding memory or complex agents.
+Total Marks	45
+2. Complete Project Details and Resources
+This section is taken from the Project Details sheet based on your Project Code: PRJ-122.
+
+Project Code	PRJ-122
+Category	E-commerce Support Systems
+Project Name	Product Search Copilot
+Domain	E-commerce
+Focus	GenAI
+Recommended Stack	FastAPI + LangChain + Streamlit + FAISS/Chroma
+Core Inputs / Data Needed	Catalog/order data, return policy, support KB, ticket store
+Description	Helps users find products from text needs, filters, and FAQs.
+Required Features	Search/order lookup; FAQ support; ticket or return creation; status updates; admin analytics
+Scope Tip for 3 Weeks	Start with one document/source set and basic chat/Q&A before adding memory or complex agents.
+Week 1 Implementation Plan	Create the knowledge base, upload/parse documents, and build a basic chat interface.
+Week 1 Implementation Marks	10
+Week 1 Testing Plan	Test document loading, chunking, and baseline question-answer flow on sample queries.
+Week 1 Testing Marks	5
+Week 2 Implementation Plan	Add retrieval, prompt tuning, citations, and an admin refresh workflow.
+Week 2 Implementation Marks	10
+Week 2 Testing Plan	Check answer relevance, citation correctness, edge queries, and fallback handling.
+Week 2 Testing Marks	5
+Week 3 Implementation Plan	Improve chat UX, history/logging, access control, and final documentation.
+Week 3 Implementation Marks	10
+Week 3 Testing Plan	Run end-to-end bot testing, fix weak answers, and rehearse the final demo.
+Week 3 Testing Marks	5
+Total Marks	45
+Official Resource 1	https://fastapi.tiangolo.com/tutorial/
+Official Resource 2	https://docs.langchain.com/oss/python/langchain/quickstart
+Official Resource 3	https://docs.streamlit.io/get-started
+Official Resource 4	https://docs.trychroma.com/
+YouTube Search	https://www.youtube.com/results?search_query=Product+Search+Copilot+langchain+rag+fastapi+streamlit+tutorial
+Google Search	https://www.google.com/search?q=Product+Search+Copilot+langchain+rag+fastapi+streamlit+tutorial
