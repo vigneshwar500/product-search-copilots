@@ -1,0 +1,337 @@
+[
+    {
+        "id": 1,
+        "use_cases": [
+            "Photography",
+            "Gaming",
+            "Video Recording",
+            "Daily Use",
+            "Content Creation"
+        ],
+        "keywords": [
+            "iphone",
+            "apple",
+            "ios",
+            "camera",
+            "5g",
+            "premium smartphone",
+            "flagship mobile",
+            "gaming phone",
+            "social media",
+            "high performance"
+        ],
+        "ai_description": "Apple iPhone 15 Pro with A17 Pro processor, excellent camera quality, premium design, fast performance, suitable for photography, gaming, social media, video recording, office work and daily use."
+    },
+    {
+        "id": 2,
+        "use_cases": [
+            "Photography",
+            "Gaming",
+            "Business",
+            "Daily Use"
+        ],
+        "keywords": [
+            "samsung",
+            "galaxy",
+            "android",
+            "camera",
+            "flagship",
+            "premium phone",
+            "gaming",
+            "business phone",
+            "5g"
+        ],
+        "ai_description": "Samsung Galaxy S24 Ultra with AI camera features, premium AMOLED display, powerful processor, suitable for gaming, photography, office work, business users and multimedia."
+    },
+    {
+        "id": 3,
+        "use_cases": [
+            "Students",
+            "Gaming",
+            "Daily Use",
+            "Entertainment"
+        ],
+        "keywords": [
+            "redmi",
+            "xiaomi",
+            "budget phone",
+            "student phone",
+            "gaming mobile",
+            "amoled"
+        ],
+        "ai_description": "Redmi Note 13 Pro with AMOLED display, powerful processor and long battery life, suitable for students, gaming, online classes, entertainment and daily usage."
+    },
+    {
+        "id": 4,
+        "use_cases": [
+            "Photography",
+            "Social Media",
+            "Daily Use"
+        ],
+        "keywords": [
+            "vivo",
+            "portrait camera",
+            "camera phone",
+            "selfie",
+            "instagram",
+            "content creator"
+        ],
+        "ai_description": "Vivo V30 with excellent portrait camera, stylish design and smooth performance, suitable for photography, selfies, Instagram creators, video calls and everyday use."
+    },
+    {
+        "id": 5,
+        "use_cases": [
+            "Gaming",
+            "Students",
+            "Entertainment"
+        ],
+        "keywords": [
+            "realme",
+            "gaming",
+            "fast charging",
+            "budget gaming",
+            "student mobile"
+        ],
+        "ai_description": "Realme GT Neo with fast charging and gaming processor, suitable for PUBG, BGMI, Free Fire, students, entertainment and everyday smartphone usage."
+    },
+    {
+        "id": 6,
+        "use_cases": [
+            "Gaming",
+            "Programming",
+            "Photography",
+            "Office Work"
+        ],
+        "keywords": [
+            "oneplus",
+            "snapdragon",
+            "flagship",
+            "fast phone",
+            "android",
+            "gaming",
+            "camera"
+        ],
+        "ai_description": "OnePlus 12 flagship smartphone with Snapdragon processor, premium display and fast charging, suitable for gaming, programming, multitasking, photography and professional users."
+    },
+    {
+        "id": 8,
+        "use_cases": [
+            "Gaming",
+            "Programming",
+            "Video Editing",
+            "Machine Learning"
+        ],
+        "keywords": [
+            "hp victus",
+            "gaming laptop",
+            "python",
+            "java",
+            "coding",
+            "rtx",
+            "student laptop",
+            "developer laptop",
+            "software engineering"
+        ],
+        "ai_description": "HP Victus Gaming Laptop with Intel processor, RTX graphics, 16GB RAM and SSD storage. Ideal for programming, Python, Java, AI projects, machine learning, gaming, AutoCAD, Photoshop and video editing."
+    },
+    {
+        "id": 9,
+        "use_cases": [
+            "Gaming",
+            "Programming",
+            "Video Editing",
+            "3D Design"
+        ],
+        "keywords": [
+            "lenovo",
+            "legion",
+            "gaming",
+            "coding",
+            "python",
+            "machine learning",
+            "graphics",
+            "engineering laptop"
+        ],
+        "ai_description": "Lenovo Legion 5 with Ryzen processor, RTX graphics and high refresh display. Suitable for software development, AI, gaming, 3D rendering, Blender, Photoshop and professional editing."
+    },
+    {
+        "id": 10,
+        "use_cases": [
+            "Office",
+            "Programming",
+            "Business",
+            "Content Creation"
+        ],
+        "keywords": [
+            "dell",
+            "xps",
+            "office laptop",
+            "business laptop",
+            "coding",
+            "developer",
+            "editing"
+        ],
+        "ai_description": "Dell XPS 15 premium laptop with powerful processor, SSD and high-resolution display. Best for office work, software development, business users, programming, Photoshop and video editing."
+    },
+    {
+        "id": 11,
+        "use_cases": [
+            "Music",
+            "Office Meetings",
+            "Travel",
+            "Gaming"
+        ],
+        "keywords": [
+            "sony",
+            "headphones",
+            "noise cancelling",
+            "wireless",
+            "office",
+            "zoom meetings",
+            "travel"
+        ],
+        "ai_description": "Sony WH-1000XM5 premium wireless headphones with industry-leading noise cancellation. Perfect for music, online meetings, office work, travelling, gaming and entertainment."
+    },
+    {
+        "id": 12,
+        "use_cases": [
+            "Music",
+            "Outdoor",
+            "Travel",
+            "Party"
+        ],
+        "keywords": [
+            "jbl",
+            "bluetooth speaker",
+            "music",
+            "portable speaker",
+            "party speaker",
+            "waterproof"
+        ],
+        "ai_description": "JBL Flip 6 portable Bluetooth speaker with waterproof design and powerful sound. Suitable for travel, parties, outdoor activities, music lovers and home entertainment."
+    },
+    {
+        "id": 13,
+        "use_cases": [
+            "Fitness",
+            "Health",
+            "Office",
+            "Daily Wear"
+        ],
+        "keywords": [
+            "apple watch",
+            "fitness",
+            "health",
+            "heart rate",
+            "smartwatch",
+            "exercise"
+        ],
+        "ai_description": "Apple Watch Series 9 with fitness tracking, ECG, heart-rate monitoring, notifications and premium smartwatch features. Suitable for fitness lovers, professionals and daily use."
+    },
+    {
+        "id": 14,
+        "use_cases": [
+            "Fitness",
+            "Health",
+            "Sports"
+        ],
+        "keywords": [
+            "samsung watch",
+            "fitness",
+            "smartwatch",
+            "health",
+            "android watch"
+        ],
+        "ai_description": "Samsung Galaxy Watch 6 with AMOLED display, fitness tracking, sleep monitoring and health features. Ideal for Android users, sports, gym workouts and daily activities."
+    },
+    {
+        "id": 15,
+        "use_cases": [
+            "Photography",
+            "Videography",
+            "Travel",
+            "Content Creation"
+        ],
+        "keywords": [
+            "drone",
+            "dji",
+            "4k camera",
+            "travel",
+            "youtube",
+            "cinematic"
+        ],
+        "ai_description": "DJI Mini 4 Pro drone with 4K camera, intelligent flight modes and obstacle avoidance. Perfect for travel photography, YouTube creators, aerial videography and filmmaking."
+    },
+    {
+        "id": 16,
+        "use_cases": [
+            "Programming",
+            "Office Work",
+            "Editing",
+            "Design"
+        ],
+        "keywords": [
+            "mouse",
+            "logitech",
+            "productivity",
+            "designer",
+            "developer",
+            "wireless"
+        ],
+        "ai_description": "Logitech MX Master 3S wireless productivity mouse designed for programmers, designers, office professionals, editors and multitasking users."
+    },
+    {
+        "id": 17,
+        "use_cases": [
+            "Gaming",
+            "Programming",
+            "Machine Learning",
+            "Editing"
+        ],
+        "keywords": [
+            "desktop",
+            "hp omen",
+            "gaming pc",
+            "developer",
+            "python",
+            "ai",
+            "machine learning"
+        ],
+        "ai_description": "HP OMEN Desktop with RTX graphics and high-performance processor. Suitable for gaming, Python programming, AI development, machine learning, Blender, Photoshop and professional editing."
+    },
+    {
+        "id": 19,
+        "use_cases": [
+            "Sports",
+            "Gym",
+            "Running",
+            "Casual Wear"
+        ],
+        "keywords": [
+            "nike",
+            "sports",
+            "gym",
+            "fitness",
+            "running",
+            "tshirt"
+        ],
+        "ai_description": "Nike Sports T-Shirt made with breathable fabric for gym workouts, sports, running, fitness training and casual everyday comfort."
+    },
+    {
+        "id": 20,
+        "use_cases": [
+            "Office",
+            "Casual Wear",
+            "College"
+        ],
+        "keywords": [
+            "puma",
+            "shirt",
+            "casual",
+            "college",
+            "office",
+            "fashion"
+        ],
+        "ai_description": "Puma Casual Shirt with comfortable fabric and modern design. Suitable for college students, office wear, travel, casual outings and everyday fashion."
+    }
+]

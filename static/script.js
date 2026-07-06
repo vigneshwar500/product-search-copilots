@@ -84,25 +84,41 @@ async function searchProducts() {
 
     const query = document
         .getElementById("searchInput")
-        .value
-        .toLowerCase();
+        .value;
 
-    const response = await fetch("/products");
+    const response = await fetch("/search?q=" + encodeURIComponent(query));
 
     const products = await response.json();
 
-    const filtered = products.filter(product =>
-
-        product.name.toLowerCase().includes(query) ||
-
-        product.category.toLowerCase().includes(query) ||
-
-        product.description.toLowerCase().includes(query)
-
-    );
-
-    displayProducts(filtered, "results");
+    displayProducts(products, "results");
 }
+
+
+/* ========================= */
+/* NEW CODE - PRESS ENTER TO SEARCH */
+/* ========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                searchProducts();
+
+            }
+
+        });
+
+    }
+
+});
 
 
 /* PLACE ORDER */
